@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>来什么干什么 · 无障碍版 v1.7.0 省电优化预览</title>
+<style>
+  :root{
+    --bg:#070b14; --bg2:#0c1424; --card:rgba(255,255,255,.055); --line:rgba(255,255,255,.10);
+    --txt:#eef3ff; --sub:#93a0bb; --blue:#4c8dff; --cyan:#4fd6ff; --green:#37d99a; --warn:#ffb454;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:radial-gradient(1200px 700px at 50% -10%,#12274d 0%,#070b14 55%,#05070d 100%);color:var(--txt);
+    font-family:"PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 18px 60px}
+  .hero{text-align:center;padding:12px 0 22px}
+  .badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:12px;
+    background:rgba(76,141,255,.16);border:1px solid rgba(76,141,255,.38);color:#a9c6ff;letter-spacing:.4px}
+  .hero h1{font-size:clamp(24px,4vw,36px);margin:14px 0 8px;letter-spacing:.5px}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,#6fb0ff,#4fd6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--sub);margin:0;font-size:14px;line-height:1.7}
+  .phone{width:330px;max-width:92vw;margin:26px auto 8px;border-radius:44px;padding:12px;
+    background:linear-gradient(160deg,#1a2438,#0b111d 60%);border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 30px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08)}
+  .screen{border-radius:34px;overflow:hidden;background:linear-gradient(180deg,#0a1730 0%,#070d1a 42%,#060910 100%);padding:14px 14px 18px;position:relative}
+  .notch{width:92px;height:20px;border-radius:0 0 14px 14px;background:#05070d;margin:-14px auto 10px}
+  .appbar{display:flex;align-items:center;gap:10px;padding:2px 2px 12px}
+  .logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#6db4ff,#2f6bff 60%,#1a49c9);
+    display:grid;place-items:center;box-shadow:0 6px 18px rgba(47,107,255,.45), inset 0 1px 0 rgba(255,255,255,.5)}
+  .logo svg{width:22px;height:22px}
+  .appbar .name{font-weight:700;font-size:15px}
+  .appbar .ver{font-size:11px;color:var(--sub);margin-top:2px}
+  .pill{margin-left:auto;font-size:11px;padding:4px 9px;border-radius:999px;background:rgba(55,217,154,.14);color:#7ff0c6;border:1px solid rgba(55,217,154,.35)}
+  .statusCard{border-radius:18px;padding:14px;background:linear-gradient(140deg,rgba(76,141,255,.20),rgba(79,214,255,.07));
+    border:1px solid rgba(110,170,255,.30);display:flex;align-items:center;gap:12px}
+  .orb{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9fd0ff,#3b7dff 55%,#183a9e);
+    box-shadow:0 0 0 5px rgba(76,141,255,.16), 0 0 22px rgba(76,141,255,.55);position:relative;flex:none}
+  .orb::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid transparent;border-top-color:#bfe4ff;animation:spin 3.2s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .statusCard b{display:block;font-size:14px}
+  .statusCard span{font-size:11.5px;color:#b9c8e6;display:block;margin-top:3px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+  .stat{border-radius:14px;background:var(--card);border:1px solid var(--line);padding:10px 8px;text-align:center}
+  .stat i{font-style:normal;font-size:17px;font-weight:700;display:block}
+  .stat i.g{color:#7ff0c6}.stat i.b{color:#8fbaff}.stat i.c{color:#8fe6ff}
+  .stat s{text-decoration:none;font-size:10.5px;color:var(--sub);display:block;margin-top:3px}
+  .row{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-top:8px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);flex:none}
+  .dot.wait{background:var(--warn);box-shadow:0 0 8px var(--warn)}
+  .row .tx{font-size:12.5px}
+  .row .tx small{display:block;color:var(--sub);font-size:10.5px;margin-top:2px}
+  .sw{margin-left:auto;width:36px;height:21px;border-radius:999px;background:linear-gradient(90deg,#3b7dff,#4fd6ff);position:relative;flex:none}
+  .sw::after{content:"";position:absolute;top:2.5px;right:2.5px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+  .sw.off{background:rgba(255,255,255,.14)}.sw.off::after{right:auto;left:2.5px}
+  .cap{text-align:center;color:var(--sub);font-size:12px;margin-top:10px}
+  .sec{margin-top:38px}
+  .sec h2{font-size:19px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+  .sec h2 span{font-size:11px;font-weight:500;color:var(--sub);border:1px solid var(--line);padding:2px 8px;border-radius:999px}
+  .sec .desc{color:var(--sub);font-size:13px;margin:0 0 16px;line-height:1.7}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .card{border-radius:18px;background:var(--card);border:1px solid var(--line);padding:16px;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,transparent,rgba(79,214,255,.7),transparent)}
+  .card .k{font-size:11px;color:#8fe6ff;letter-spacing:.6px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+  .card .k b{font-size:12px;color:#8fe6ff}
+  .card h3{margin:0 0 8px;font-size:15.5px}
+  .card p{margin:0;color:#b6c3dd;font-size:12.8px;line-height:1.75}
+  .card p strong{color:#e9f1ff}
+  .vs{display:flex;gap:10px;margin-top:10px;font-size:11.5px}
+  .vs div{flex:1;border-radius:10px;padding:8px 9px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+  .vs .old{color:#ff9e9e}.vs .new{color:#7ff0c6}
+  .vs small{display:block;color:var(--sub);margin-top:3px;font-size:10.5px}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin-top:4px}
+  .step{flex:1 1 170px;border-radius:14px;padding:12px;background:linear-gradient(160deg,rgba(76,141,255,.14),rgba(255,255,255,.03));border:1px solid rgba(110,170,255,.25)}
+  .step .n{font-size:10.5px;color:#8fbaff;letter-spacing:.8px;margin-bottom:5px}
+  .step b{font-size:13px;display:block;margin-bottom:4px}
+  .step span{font-size:11.5px;color:#aab8d4;line-height:1.65;display:block}
+  .keep{margin-top:12px;border-radius:16px;border:1px dashed rgba(255,255,255,.18);padding:14px 16px;background:rgba(255,255,255,.025)}
+  .keep b{font-size:13.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+  .chip{font-size:11.5px;color:#c9d6ef;padding:5px 10px;border-radius:999px;background:rgba(76,141,255,.12);border:1px solid rgba(76,141,255,.28)}
+  .note{color:var(--sub);font-size:11.5px;line-height:1.7;margin-top:12px}
+  .foot{text-align:center;color:#5f6c85;font-size:11.5px;margin-top:36px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== 首屏：手机界面预览 ===== -->
+  <div class="hero">
+    <div class="badge">无障碍版 · v1.7.0 · 省电优化</div>
+    <h1>来什么干什么 · <em>接近 0 功耗</em>的自动跳过广告</h1>
+    <p>不刷机、不 Root、不挂 VPN。平时只监听「窗口切换」，<br>切到新界面后的 6 秒里才临时看内容，跳过按钮照样点。</p>
+  </div>
+
+  <div class="phone" aria-label="应用首页预览">
+    <div class="screen">
+      <div class="notch"></div>
+      <div class="appbar">
+        <div class="logo">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5 4.5 5.6v5.9c0 4.6 3.1 8.4 7.5 10 4.4-1.6 7.5-5.4 7.5-10V5.6L12 2.5Z" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="1.5"/><path d="m8.4 12.2 2.5 2.5 4.8-5" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div class="name">来什么干什么</div>
+          <div class="ver">无障碍版 v1.7.0 · 省电模式</div>
+        </div>
+        <div class="pill">运行中</div>
+      </div>
+
+      <div class="statusCard">
+        <div class="orb"></div>
+        <div>
+          <b>小冰在努力给你打工中</b>
+          <span>已拦截 128 条广告 · 事件驱动 · 零轮询</span>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><i class="g">128</i><s>累计拦截</s></div>
+        <div class="stat"><i class="b">17</i><s>今日拦截</s></div>
+        <div class="stat"><i class="c">37</i><s>匹配规则</s></div>
+      </div>
+
+      <div class="row"><span class="dot"></span><div class="tx">自动跳过开屏广告<small>窗口事件 + 热窗口补扫</small></div><div class="sw"></div></div>
+      <div class="row"><span class="dot"></span><div class="tx">仅窗口切换时唤醒<small>平时不接收内容变化事件</small></div><div class="sw"></div></div>
+      <div class="row"><span class="dot wait"></span><div class="tx">电池优化白名单<small>可选 · 提高后台存活</small></div><div class="sw off"></div></div>
+    </div>
+  </div>
+  <div class="cap">↑ 界面预览（示意，实际以安装后的 App 为准）</div>
+
+  <!-- ===== 省电改了什么 ===== -->
+  <div class="sec">
+    <h2>省电优化的 5 处改动 <span>功能一个没少</span></h2>
+    <p class="desc">核心思路：把「系统一直叫醒我」改成「有需要时我才醒来」。</p>
+    <div class="grid">
+
+      <div class="card">
+        <div class="k">01 · 事件订阅</div>
+        <h3>平时只听「窗口切换」</h3>
+        <p>以前同时订阅「窗口切换 + 内容变化」，页面一滑动、一动画、一刷新，系统就唤醒服务。现在默认只收窗口切换事件，<strong>滑动、视频、聊天时 0 唤醒</strong>。</p>
+        <div class="vs">
+          <div class="old">旧版<small>内容变化事件持续轰炸</small></div>
+          <div class="new">新版<small>仅窗口切换 1 种事件</small></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="k">02 · 热窗口</div>
+        <h3>新窗口 6 秒临时看内容</h3>
+        <p>切到新 App / 新页面后的 <strong>6 秒「热窗口」</strong>里，才临时加上内容变化监听，并在 0.25 / 0.65 / 1.1 / 1.7 / 2.6 / 3.8 / 5.2 秒各补扫一次；6 秒到立刻关闭，恢复安静。</p>
+        <div class="vs">
+          <div class="old">旧版<small>全天全量监听</small></div>
+          <div class="new">新版<small>只在开屏时间窗内工作</small></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="k">03 · 前台服务</div>
+        <h3>去掉每 3 秒轮询</h3>
+        <p>守护服务的通知以前每 3 秒查一次数字（一天约 2.88 万次）。现在改为<strong>拦截成功那一刻才刷新通知</strong>，平时服务零定时器、零唤醒。</p>
+        <div class="vs">
+          <div class="old">旧版<small>3 秒/次定时轮询</small></div>
+          <div class="new">新版<small>0 次定时，事件驱动</small></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="k">04 · 心跳保活</div>
+        <h3>3 分钟 → 15 分钟</h3>
+        <p>心跳闹钟从每天约 480 次降到约 96 次；且服务活着时不再重复拉起。<strong>存活靠前台服务 + 无障碍绑定</strong>，心跳只做兜底。</p>
+        <div class="vs">
+          <div class="old">旧版<small>3 分钟唤醒一次</small></div>
+          <div class="new">新版<small>15 分钟兜底一次</small></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="k">05 · 扫描路径</div>
+        <h3>规则缓存 + 找到就停</h3>
+        <p>自定义规则改版本号缓存，不再每个控件都读配置、转小写；空控件直接跳过；<strong>命中第一个「跳过」就结束遍历</strong>，CPU 占用更低。</p>
+        <div class="vs">
+          <div class="old">旧版<small>每节点重复读配置</small></div>
+          <div class="new">新版<small>内存缓存、命中即止</small></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="k">06 · 保留全部功能</div>
+        <h3>原有体验不变</h3>
+        <p>四路匹配（文字 / 描述 / 控件 id / 右上角 ×）、拦截统计、点击记录、自定义黑名单与白名单、通知栏进度、开关联动停后台、<strong>错误日志与文件导出</strong>全部保留。</p>
+        <div class="vs">
+          <div class="old">旧版<small>v1.6.0</small></div>
+          <div class="new">新版<small>v1.7.0 全覆盖</small></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== 工作流程 ===== -->
+  <div class="sec">
+    <h2>一次开屏广告的处理流程</h2>
+    <p class="desc">从打开 App 到点掉跳过，全程在毫秒级完成。</p>
+    <div class="flow">
+      <div class="step"><div class="n">STEP 1</div><b>窗口切换</b><span>系统只发来一条「新窗口」事件，服务被唤醒。</span></div>
+      <div class="step"><div class="n">STEP 2</div><b>进入 6 秒热窗口</b><span>临时打开内容监听，开始扫描当前界面控件树。</span></div>
+      <div class="step"><div class="n">STEP 3</div><b>四路匹配</b><span>文字、无障碍描述、控件 id、右上角关闭符号，任一路命中即点。</span></div>
+      <div class="step"><div class="n">STEP 4</div><b>计数 + 刷新通知</b><span>统计加一，通知栏「已拦截 N 条广告」同步更新，写一条点击记录。</span></div>
+      <div class="step"><div class="n">STEP 5</div><b>6 秒后休眠</b><span>自动关闭内容监听，回到只听窗口切换的低功耗状态。</span></div>
+    </div>
+    <div class="keep">
+      <b>一个不碰的名单（防误点）</b>
+      <div class="chips">
+        <span class="chip">输入法</span><span class="chip">桌面</span><span class="chip">系统设置</span><span class="chip">android 本体</span><span class="chip">你放行的白名单 App</span>
+      </div>
+      <div class="note">提示：部分国产 ROM 会限制后台，把本 App 加入电池优化白名单 / 允许自启动，可以进一步提高稳定性；这不会改变上面的省电机制。</div>
+    </div>
+  </div>
+
+  <div class="foot">来什么干什么 · 无障碍版 v1.7.0 · com.jingping.a11y · 本页为软件功能预览</div>
+</div>
+</body>
+</html>

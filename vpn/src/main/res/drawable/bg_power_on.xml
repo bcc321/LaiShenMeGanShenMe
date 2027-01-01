@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <gradient android:type="radial" android:gradientRadius="130dp"
+                android:startColor="?attr/cOnGlow" android:endColor="@android:color/transparent" />
+        </shape>
+    </item>
+    <item android:left="12dp" android:top="12dp" android:right="12dp" android:bottom="12dp">
+        <shape android:shape="oval">
+            <gradient android:angle="270" android:startColor="?attr/cOnRing1" android:endColor="?attr/cOnRing2" />
+            <stroke android:width="2dp" android:color="?attr/cAccent" />
+        </shape>
+    </item>
+</layer-list>

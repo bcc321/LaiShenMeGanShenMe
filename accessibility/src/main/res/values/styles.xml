@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- 深色主题（默认） -->
+    <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0A0D13</item>
+        <item name="android:statusBarColor">#0A0D13</item>
+        <item name="android:navigationBarColor">#0A0D13</item>
+        <item name="android:colorAccent">#22E5A0</item>
+        <item name="android:colorPrimary">#0A0D13</item>
+        <item name="android:colorPrimaryDark">#0A0D13</item>
+        <item name="android:colorControlActivated">#22E5A0</item>
+        <item name="android:textColorPrimary">#F2F6FF</item>
+        <item name="android:textColorSecondary">#8A94A6</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="cBg">#0A0D13</item>
+        <item name="cCard">#141A24</item>
+        <item name="cCard2">#1B2331</item>
+        <item name="cLine">#212B3A</item>
+        <item name="cText">#F2F6FF</item>
+        <item name="cMuted">#8A94A6</item>
+        <item name="cSubtle">#5A6577</item>
+        <item name="cFooter">#4E5869</item>
+        <item name="cAccent">#22E5A0</item>
+        <item name="cAccentDim">#1BC98C</item>
+        <item name="cOnAccent">#04231A</item>
+        <item name="cDanger">#FF5D6C</item>
+        <item name="cInput">#101620</item>
+        <item name="cPressed">#26313F</item>
+        <item name="cGlow">#1A2A44</item>
+        <item name="cRing1">#1B2331</item>
+        <item name="cRing2">#111722</item>
+        <item name="cRingStroke">#2C3A4F</item>
+        <item name="cOnGlow">#3D22E5A0</item>
+        <item name="cOnRing1">#123A2F</item>
+        <item name="cOnRing2">#0B1F1A</item>
+    </style>
+
+    <!-- 浅色主题 -->
+    <style name="AppTheme.Light" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#F4F6FA</item>
+        <item name="android:statusBarColor">#F4F6FA</item>
+        <item name="android:navigationBarColor">#F4F6FA</item>
+        <item name="android:colorAccent">#0BAE79</item>
+        <item name="android:colorPrimary">#F4F6FA</item>
+        <item name="android:colorPrimaryDark">#F4F6FA</item>
+        <item name="android:colorControlActivated">#0BAE79</item>
+        <item name="android:textColorPrimary">#101720</item>
+        <item name="android:textColorSecondary">#6B7789</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="cBg">#F4F6FA</item>
+        <item name="cCard">#FFFFFF</item>
+        <item name="cCard2">#FFFFFF</item>
+        <item name="cLine">#E6EBF2</item>
+        <item name="cText">#101720</item>
+        <item name="cMuted">#6B7789</item>
+        <item name="cSubtle">#96A0B0</item>
+        <item name="cFooter">#A7B0BE</item>
+        <item name="cAccent">#0BAE79</item>
+        <item name="cAccentDim">#0A9C6C</item>
+        <item name="cOnAccent">#FFFFFF</item>
+        <item name="cDanger">#E23D4E</item>
+        <item name="cInput">#F7F9FC</item>
+        <item name="cPressed">#EDF1F7</item>
+        <item name="cGlow">#DCE7F7</item>
+        <item name="cRing1">#FFFFFF</item>
+        <item name="cRing2">#EDF2F9</item>
+        <item name="cRingStroke">#D8E1EE</item>
+        <item name="cOnGlow">#330BAE79</item>
+        <item name="cOnRing1">#E3FBF1</item>
+        <item name="cOnRing2">#CFF6E7</item>
+    </style>
+</resources>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a11y_desc">用于自动点击广告上的「跳过」「关闭」按钮。开启后本应用会读取当前界面的控件文字，只在发现广告关闭按钮时执行一次点击，不会收集或上传任何内容。</string>
+    <string name="app_name">来什么干什么 无障碍版</string>
+    <string name="title_log">点击记录</string>
+    <string name="title_rules">关键词与白名单</string>
+    <string name="subtitle">自动点掉开屏广告 · 免 Root・不占 VPN</string>
+    <string name="power_off">未开启</string>
+    <string name="power_on">已开启</string>
+    <string name="power_working">过滤中</string>
+    <string name="stat_today">今日点掉</string>
+    <string name="stat_total">累计点掉</string>
+    <string name="stat_rate">成功率</string>
+    <string name="nav_log">日志</string>
+    <string name="nav_rules">规则</string>
+    <string name="setting_auto">自动点掉广告</string>
+    <string name="setting_auto_sub">关掉后只记录，不动手</string>
+    <string name="setting_dns">无障碍服务</string>
+    <string name="setting_dns_sub">开启后才有权限读取屏幕上的按钮</string>
+    <string name="setting_battery">电池白名单</string>
+    <string name="setting_battery_sub">允许后台常驻，降低被系统杀掉概率</string>
+    <string name="setting_keep">保活设置</string>
+    <string name="setting_keep_sub">电池白名单 · 自启动 · 后台锁定</string>
+    <string name="setting_custom">关键词与白名单</string>
+    <string name="setting_custom_sub">自定义要点的文字，或排除某个 App</string>
+    <string name="footer">只在屏幕上找「跳过 / 关闭广告」并代点
+不联网、不上传、不读内容</string>
+</resources>

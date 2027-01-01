@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">来什么干什么</string>
+    <string name="title_log">拦截日志</string>
+    <string name="title_rules">规则管理</string>
+    <string name="subtitle">DNS 级全局广告拦截 · 免 Root</string>
+    <string name="power_off">未开启</string>
+    <string name="power_on">已开启</string>
+    <string name="power_working">过滤中</string>
+    <string name="stat_today">今日拦截</string>
+    <string name="stat_total">累计拦截</string>
+    <string name="stat_rate">拦截率</string>
+    <string name="nav_log">日志</string>
+    <string name="nav_rules">规则</string>
+    <string name="setting_auto">开机自动启动</string>
+    <string name="setting_auto_sub">开机后自动恢复拦截，无需手动点</string>
+    <string name="setting_dns">上游 DNS</string>
+    <string name="setting_dns_sub">未命中广告库的域名交给它解析</string>
+    <string name="setting_battery">电池白名单</string>
+    <string name="setting_battery_sub">允许后台常驻，降低被系统杀掉概率</string>
+    <string name="setting_keep">保活设置</string>
+    <string name="setting_keep_sub">自启动权限 · 后台锁定 · 防止被系统清理</string>
+    <string name="setting_custom">自定义规则</string>
+    <string name="setting_custom_sub">自己添加要拦截 / 放行的域名</string>
+    <string name="title_feedback">问题反馈 · 错误日志</string>
+    <string name="feedback_hint">下面记录最近的事件和崩溃报错。遇到打不开、闪退、开了没反应等情况，点「导出日志文件」保存成 txt 发给我就行。</string>
+    <string name="setting_feedback">问题反馈 / 错误日志</string>
+    <string name="setting_feedback_sub">运行出错、闪退时导出日志文件发给开发者</string>
+    <string name="footer">仅拦截域名解析，不读取、不转发任何内容\n真实流量始终走你自己的网络</string>
+</resources>

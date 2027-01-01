@@ -1,0 +1,131 @@
+# 补充规则：针对开屏广告 / 广告 SDK 的定向清单
+# 只拦广告业务域名，不碰 App 主站与登录、支付、内容域
+
+# ---------- 迅雷系广告 ----------
+ad.xunlei.com
+ads.xunlei.com
+adcdn.xunlei.com
+adx.xunlei.com
+ssp.xunlei.com
+xlad.xunlei.com
+dl-ad.xunlei.com
+api-ad.xunlei.com
+p-ad.xunlei.com
+adsp.xunlei.com
+union.xunlei.com
+analytics-union.xunlei.com
+advertpay-vip-ssl.xunlei.com
+advertpay.vip.xunlei.com
+watch.advertising.speed.cdn.vip.xunlei.com
+xl-ad.com
+xlad.cn
+adx-xl.com
+admaster.com.cn
+
+# ---------- 穿山甲 / 字节广告 ----------
+pangolin-sdk-toutiao.com
+api-access.pangolin-sdk-toutiao.com
+api16-access.pangolin-sdk-toutiao.com
+log-api.pangolin-sdk-toutiao.com
+pglstatp-toutiao.com
+gromore.pangolin-sdk-toutiao.com
+pangle.io
+ad.pangle.io
+api.pangle.io
+ad.pangle.com
+pangle.com
+pglstatp.com
+adx.bytedance.com
+ad.bytedance.com
+union.bytedance.com
+ad.zijieapi.com
+ad.toutiao.com
+adcdn.toutiao.com
+ad.oceanengine.com
+
+# ---------- 腾讯优量汇 / 广点通 ----------
+gdt.qq.com
+gdtimg.com
+adcdn.gdt.qq.com
+mi.gdt.qq.com
+pgdt.gtimg.cn
+ad.qq.com
+admind.qq.com
+adsview.qq.com
+ad.weixin.qq.com
+e.qq.com.cn
+
+# ---------- 百度联盟 ----------
+mobads.baidu.com
+mobads-logs.baidu.com
+cbjs.baidu.com
+pos.baidu.com
+dup.baidu.com
+ubmcmm.baidu.com
+ad.duoku.com
+
+# ---------- 快手联盟 ----------
+union.kuaishou.com
+ad.kuaishou.com
+adssp.kuaishou.com
+adkwai.com
+
+# ---------- 阿里妈妈 / 淘宝联盟 ----------
+tanx.com
+adash.m.taobao.com
+gw.alimama.com
+adx.alimama.com
+media.alimama.com
+
+# ---------- 京东联盟 ----------
+union.jd.com
+api.union.jd.com
+ad.jd.com
+adx.jd.com
+
+# ---------- 海外广告平台 ----------
+admob.com
+googleads.g.doubleclick.net
+applovin.com
+api.applovin.com
+r.applovin.com
+unityads.unity3d.com
+api.unityads.unity3d.com
+mintegral.com
+api.mintegral.com
+analytics.mintegral.com
+ironsrc.com
+is-gateway.supersonicads.com
+supersonicads.com
+vungle.com
+api.vungle.com
+inmobi.com
+api.inmobi.com
+adcolony.com
+chartboost.com
+tapjoy.com
+ws.tapjoyads.com
+mobvista.com
+adx.mobvista.com
+smartadserver.com
+
+# ---------- 常见统计 / 归因（广告链路） ----------
+talkingdata.com
+talkingdata.net
+growingio.com
+appsflyer.com
+adjust.com
+umeng.com
+umengcloud.com
+cnzz.com
+adsame.com
+miaozhen.com
+# ---------- DoH 加密解析端点（掐掉后浏览器会退回普通 DNS，重新可见） ----------
+doh.pub
+dns.alidns.com
+doh.360.cn
+doh.dns.sb
+dns.google
+cloudflare-dns.com
+mozilla.cloudflare-dns.com
+doh.opendns.com

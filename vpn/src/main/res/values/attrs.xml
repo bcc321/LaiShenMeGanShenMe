@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="cBg" format="color" />
+    <attr name="cCard" format="color" />
+    <attr name="cCard2" format="color" />
+    <attr name="cLine" format="color" />
+    <attr name="cText" format="color" />
+    <attr name="cMuted" format="color" />
+    <attr name="cSubtle" format="color" />
+    <attr name="cFooter" format="color" />
+    <attr name="cAccent" format="color" />
+    <attr name="cAccentDim" format="color" />
+    <attr name="cOnAccent" format="color" />
+    <attr name="cDanger" format="color" />
+    <attr name="cInput" format="color" />
+    <attr name="cPressed" format="color" />
+    <attr name="cGlow" format="color" />
+    <attr name="cRing1" format="color" />
+    <attr name="cRing2" format="color" />
+    <attr name="cRingStroke" format="color" />
+    <attr name="cOnGlow" format="color" />
+    <attr name="cOnRing1" format="color" />
+    <attr name="cOnRing2" format="color" />
+</resources>
